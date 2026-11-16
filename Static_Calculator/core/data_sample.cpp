@@ -5,8 +5,8 @@
 #include "data_sample.h"
 
 void DataSample::SetSortSelection() {
-	sortSelection = selection; //переделать на нормальное копирование
-	std::sort(selection.begin(), selection.end());
+	sortSelection = selection;
+	std::sort(sortSelection.begin(), sortSelection.end());
 };
 
 DataSample::DataSample(std::vector<double> selection) : selection(selection){

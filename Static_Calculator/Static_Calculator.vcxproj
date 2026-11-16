@@ -19,7 +19,13 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="core\data_sample.h" />
+    <ClInclude Include="math\anova.h" />
     <ClInclude Include="math\i_stat_strategy.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="core\data_sample.cpp" />
+    <ClCompile Include="math\anova.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
