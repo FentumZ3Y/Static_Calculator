@@ -1,22 +1,33 @@
 #pragma once
+
 #include <map>
-#include<vector>
+#include <optional>
 #include <string>
+#include <vector>
 
-struct DataSample {
-private:
-	std::vector<double> selection;
-	std::vector<double> sortSelection;
-	std::map <std::string,  double> uniStatistic;
-	void SetSortSelection();
-
+class DataSample {
 public:
-	DataSample() = delete;
-	DataSample(std::vector<double> sel);
+    DataSample() = delete;
+    explicit DataSample(std::vector<double> data, std::string name = "Sample");
 
-	std::vector<double> GetSelection();
-	bool ChangeSelection(int ind, double value);
-	std::vector<double> GetSortSelection();
-	double GetUniStat(std::string& key);
-	void SetUniStat(std::string& key, double value);
+    const std::vector<double>& GetSelection() const noexcept;
+    const std::vector<double>& GetSortSelection() const;
+    const std::string& GetName() const noexcept;
+    size_t Size() const noexcept;
+
+    void SetName(std::string newName);
+    void ChangeElement(size_t index, double value);
+    void AddElement(double value);
+
+    std::optional<double> GetCachedStat(const std::string& key) const;
+    void SetCachedStat(const std::string& key, double value) const;
+
+private:
+    void InvalidateCache() noexcept;
+
+    std::string name;
+    std::vector<double> selection;
+
+    mutable std::vector<double> sortSelection;
+    mutable std::map<std::string, double> uniStatistic;
 };
