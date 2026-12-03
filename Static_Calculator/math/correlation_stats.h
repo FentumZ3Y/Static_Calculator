@@ -2,6 +2,7 @@
 
 #include "../core/data_sample.h"
 #include "i_stat_strategy.h"
+#include <vector>
 
 class PearsonCorrelation : public IBivariateStat {
 public:
@@ -20,4 +21,12 @@ public:
 
 private:
     static std::vector<double> computeRanks(const std::vector<double>& values);
+};
+
+class KendallCorrelation : public IBivariateStat {
+public:
+    KendallCorrelation() = default;
+    ~KendallCorrelation() override = default;
+
+    double calculate(const DataSample& sampleX, const DataSample& sampleY) const override;
 };
