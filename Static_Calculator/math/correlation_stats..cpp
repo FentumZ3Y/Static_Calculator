@@ -16,7 +16,8 @@ double PearsonCorrelation::calculate(const DataSample& sampleX, const DataSample
             "Для расчёта корреляции Пирсона выборки должны иметь одинаковый размер.");
     }
 
-    int n = std::min(x.size(), y.size());
+    // уже проверено, что у них одинаковый размер
+    int n = x.size();
     if (n < 2) {
         throw std::invalid_argument(
             "Для расчёта корреляции Пирсона требуется минимум 2 элемента в каждой выборке.");
@@ -75,4 +76,76 @@ double PearsonCorrelation::calculate(const DataSample& sampleX, const DataSample
 
     const double r = sxy / (std::sqrt(sxx) * std::sqrt(syy));
     return std::clamp(r, -1.0, 1.0);
+}
+
+
+std::vector<double> SpearmanCorrelation::computeRanks(const std::vector<double>& values) {
+    int n = values.size();
+    std::vector<int> indices(n);
+    std::iota(indices.begin(), indices.end(), int{ 0 });
+
+    std::sort(indices.begin(), indices.end(),
+        [&values](int lhs, int rhs) {
+            return values[lhs] < values[rhs];
+        });
+
+    std::vector<double> ranks(n);
+    int i = 0;
+    while (i < n) {
+        int j = i + 1;
+        while (j < n && values[indices[j]] == values[indices[i]]) {
+            j++;
+        }
+
+        // Для равных элементов берётся средний ранг
+        double avgRank = (static_cast<double>(i + 1) + static_cast<double>(j)) / 2.0;
+        for (int k = i; k < j; ++k) {
+            ranks[indices[k]] = avgRank;
+        }
+        i = j;
+    }
+
+    return ranks;
+}
+
+double SpearmanCorrelation::calculate(const DataSample& sampleX, const DataSample& sampleY) const {
+    const std::vector<double>& x = sampleX.GetSelection();
+    const std::vector<double>& y = sampleY.GetSelection();
+
+    if (x.size() != y.size()) {
+        throw std::invalid_argument(
+            "Для расчёта корреляции Спирмена выборки должны иметь одинаковый размер.");
+    }
+
+    int n = x.size();
+    if (n < 2) {
+        throw std::invalid_argument(
+            "Для расчёта корреляции Спирмена требуется минимум 2 элемента в каждой выборке.");
+    }
+
+     std::vector<double> ranksX = computeRanks(x);
+     std::vector<double> ranksY = computeRanks(y);
+
+    // Сумма рангов от 1 до n всегда равна n*(n+1)/2
+    double meanRank = static_cast<double>(n + 1) / 2.0;
+
+    double sxy = 0.0;
+    double sxx = 0.0;
+    double syy = 0.0;
+
+    for (int i = 0; i < n; ++i) {
+        double dx = ranksX[i] - meanRank;
+        double dy = ranksY[i] - meanRank;
+        sxy += dx * dy;
+        sxx += dx * dx;
+        syy += dy * dy;
+    }
+
+    if (sxx == 0.0 || syy == 0.0) {
+        throw std::domain_error(
+            "Корреляция Спирмена не определена: одна из выборок состоит из одинаковых значений.");
+    }
+
+    const double rho = sxy / (std::sqrt(sxx) * std::sqrt(syy));
+    return std::clamp(rho, -1.0, 1.0);
 }

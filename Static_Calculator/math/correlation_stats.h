@@ -10,3 +10,14 @@ public:
 
     double calculate(const DataSample& sampleX, const DataSample& sampleY) const override;
 };
+
+class SpearmanCorrelation : public IBivariateStat {
+public:
+    SpearmanCorrelation() = default;
+    ~SpearmanCorrelation() override = default;
+
+    double calculate(const DataSample& sampleX, const DataSample& sampleY) const override;
+
+private:
+    static std::vector<double> computeRanks(const std::vector<double>& values);
+};
