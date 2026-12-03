@@ -30,3 +30,21 @@ public:
 
     double calculate(const DataSample& sampleX, const DataSample& sampleY) const override;
 };
+
+struct LinearRegressionResult {
+    double slope = 0.0;
+    double intercept = 0.0;
+    double rSquared = 0.0;
+
+    double predict(double x) const {
+        return slope * x + intercept;
+    }
+};
+
+class LinearRegression {
+public:
+    LinearRegression() = default;
+    ~LinearRegression() = default;
+
+    LinearRegressionResult calculate(const DataSample& sampleX, const DataSample& sampleY) const;
+};
