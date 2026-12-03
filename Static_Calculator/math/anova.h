@@ -6,6 +6,8 @@
 #include "../core/data_sample.h"
 #include "i_stat_strategy.h"
 
+
+
 struct AnovaResult {
     double fStat = 0.0;
     double pValue = 1.0;
@@ -23,5 +25,8 @@ public:
 
 private:
     double alpha_;
-    double calcPValue(AnovaResult res) const;
+    double calcPValue(double dfBetween, double dfWithin, double fStat) const;
+
+    const double TINY = 10e-30;
+    const double EPSILON = 10e-10;
 };

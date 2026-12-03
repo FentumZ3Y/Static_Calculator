@@ -3,6 +3,7 @@
 #include <numeric>
 #include <cmath>
 #include <stdexcept>
+#include <limits>
 
 
 Anova::Anova(double alpha) : IMultivariateStat() {
@@ -10,8 +11,9 @@ Anova::Anova(double alpha) : IMultivariateStat() {
 	this->alpha_ = alpha;
 }
 
+
 AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
-	if (samples.size() < 2) throw std::invalid_argument("Для диперсионного анализа нужно как минимум 2 выборки");
+	if (samples.size() < 2) throw std::invalid_argument("Для дисперсионного анализа нужно как минимум 2 выборки");
 
 	AnovaResult res;
 
@@ -59,11 +61,11 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 	MSb /= res.dfBetween;
 	MSw /= res.dfWithin;
 
-	//F-статисктика Фишера
+	//F-статистика Фишера
 	if (MSw == 0.0) {
 		if (MSb == 0) res.fStat = 0;
 		else {
-			res.fStat = NAN;
+			res.fStat = std::numeric_limits<double>::infinity();
 			res.pValue = 0.0;
 			res.isSignificant = true;
 			return res;
@@ -77,6 +79,7 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 	if (res.pValue < alpha_) res.isSignificant = true;
 	return res;
 }
+
 
 double Anova::calcPValue(double dfBetween, double dfWithin, double fStat) const {
 	// Поиск p-значения

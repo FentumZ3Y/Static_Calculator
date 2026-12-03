@@ -1,7 +1,6 @@
 #pragma once
 
-double TINY = 10e-30;
-double EPSILON = 10e-10;
+
 
 class IUnivariateStat {
 public:
