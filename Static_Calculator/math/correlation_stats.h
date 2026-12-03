@@ -1,1 +1,12 @@
 #pragma once
+
+#include "../core/data_sample.h"
+#include "i_stat_strategy.h"
+
+class PearsonCorrelation : public IBivariateStat {
+public:
+    PearsonCorrelation() = default;
+    ~PearsonCorrelation() override = default;
+
+    double calculate(const DataSample& sampleX, const DataSample& sampleY) const override;
+};

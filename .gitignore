@@ -363,3 +363,4 @@ MigrationBackup/
 FodyWeavers.xsd
 /Static_Calculator/math/correlation_stats..cpp
 /Static_Calculator/math/correlation_stats.h
+/Static_Calculator/math/anova.cpp

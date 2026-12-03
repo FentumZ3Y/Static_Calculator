@@ -29,7 +29,14 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 	// подсчёт средних
 	for (int i = 0; i < samples.size(); i++) {
 		const std::vector<double>& selection = samples[i].GetSelection();
-		sm = std::accumulate(selection.begin(), selection.end(), 0.0);
+
+		if (samples[i].GetCachedStat("Mean").has_value()) {
+			sm = *samples[i].GetCachedStat("Mean");
+		}
+		else {
+			sm = std::accumulate(selection.begin(), selection.end(), 0.0);
+			samples[i].SetCachedStat("Mean", sm);
+		}
 		c = selection.size();
 		means.push_back(sm / c);
 		grandMean += sm;
@@ -37,7 +44,7 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 	}
 	grandMean /= count;
 
-	if (count <= samples.size()) throw std::invalid_argument("Недостаточное число элементов в выборках");
+	if (count <= samples.size()) throw std::invalid_argument("Недостаточное число элементов в выборках для расчёта дисперсионного анализа");
 
 	res.dfBetween = samples.size() - 1;
 	res.dfWithin = count - samples.size();
