@@ -1,5 +1,5 @@
 #pragma once
-
+#include "stat_result.h"
 
 
 class IUnivariateStat {
@@ -21,4 +21,11 @@ public:
 	virtual AnovaResult calculate(const std::vector<DataSample>& samples) const = 0;
 	IMultivariateStat();
 	virtual ~IMultivariateStat();
+};
+
+class IRegressionModel {
+public:
+	virtual RegressionResult calculate(const DataSample& sampleX, const DataSample& sampleY) const;
+	IRegressionModel();
+	virtual ~IRegressionModel();
 };

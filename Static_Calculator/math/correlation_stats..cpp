@@ -2,8 +2,9 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstddef>
+#include <iomanip>
 #include <numeric>
+#include <sstream>
 #include <stdexcept>
 #include <vector>
 
@@ -204,7 +205,7 @@ double KendallCorrelation::calculate(const DataSample& sampleX, const DataSample
 }
 
 
-LinearRegressionResult LinearRegression::calculate(const DataSample& sampleX, const DataSample& sampleY) const {
+RegressionResult LinearRegression::calculate(const DataSample& sampleX, const DataSample& sampleY) const {
     const std::vector<double>& x = sampleX.GetSelection();
     const std::vector<double>& y = sampleY.GetSelection();
 
@@ -267,9 +268,12 @@ LinearRegressionResult LinearRegression::calculate(const DataSample& sampleX, co
         throw std::domain_error("Линейная регрессия не определена: выборка X имеет нулевую дисперсию.");
     }
 
-    LinearRegressionResult res;
-    res.slope = sxy / sxx;
-    res.intercept = meanY - res.slope * meanX;
+    double a = sxy / sxx;
+    double b = meanY - a * meanX;
+
+    RegressionResult res;
+    res.coefficients = { b, a };
+    res.formula = formatFormula(a, b);
 
     if (syy <= 0.0) {
         res.rSquared = 1.0;
@@ -280,4 +284,30 @@ LinearRegressionResult LinearRegression::calculate(const DataSample& sampleX, co
     }
 
     return res;
+}
+
+std::string LinearRegression::formatFormula(double a, double b) const {
+    constexpr double kZeroEps = 1e-9;
+
+    std::ostringstream out;
+    out << std::fixed << std::setprecision(4) << "y = ";
+
+    if (std::abs(a) < kZeroEps) {
+        double cleanB = (std::abs(b) < kZeroEps) ? 0.0 : b;
+        out << cleanB;
+        return out.str();
+    }
+
+    out << a << "*x";
+
+    if (std::abs(b) >= kZeroEps) {
+        if (b > 0.0) {
+            out << " + " << b;
+        }
+        else {
+            out << " - " << std::abs(b);
+        }
+    }
+
+    return out.str();
 }

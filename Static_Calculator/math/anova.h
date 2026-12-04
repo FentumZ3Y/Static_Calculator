@@ -7,15 +7,6 @@
 #include "i_stat_strategy.h"
 
 
-
-struct AnovaResult {
-    double fStat = 0.0;
-    double pValue = 1.0;
-    std::size_t dfBetween = 0;
-    std::size_t dfWithin = 0;
-    bool isSignificant = false;
-};
-
 class Anova : public IMultivariateStat {
 public:
     explicit Anova(double alpha = 0.05);
