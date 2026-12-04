@@ -30,14 +30,3 @@ public:
 
     double calculate(const DataSample& sampleX, const DataSample& sampleY) const override;
 };
-
-class LinearRegression : public IRegressionModel {
-public:
-    LinearRegression() = default;
-    ~LinearRegression() = default;
-
-    RegressionResult calculate(const DataSample& sampleX, const DataSample& sampleY) const override;
-
-private:
-    std::string formatFormula(double a, double b) const;
-};
