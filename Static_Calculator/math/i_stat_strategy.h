@@ -29,3 +29,10 @@ public:
 	IRegressionModel();
 	virtual ~IRegressionModel();
 };
+
+class INormalityTest {
+public:
+	virtual ~INormalityTest() = default;
+
+	virtual NormalityTestResult calculate(const DataSample& sample) const = 0;
+};
