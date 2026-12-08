@@ -21,11 +21,22 @@
   <ItemGroup>
     <ClInclude Include="core\data_sample.h" />
     <ClInclude Include="math\anova.h" />
+    <ClInclude Include="math\correlation_stats.h" />
+    <ClInclude Include="math\descriptive_stats.h" />
+    <ClInclude Include="math\histogram.h" />
     <ClInclude Include="math\i_stat_strategy.h" />
+    <ClInclude Include="math\normality_tests.h" />
+    <ClInclude Include="math\regresions_stats.h" />
+    <ClInclude Include="math\stat_result.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\data_sample.cpp" />
     <ClCompile Include="math\anova.cpp" />
+    <ClCompile Include="math\correlation_stats..cpp" />
+    <ClCompile Include="math\descriptive_stats.cpp" />
+    <ClCompile Include="math\histogram.cpp" />
+    <ClCompile Include="math\normality_tests.cpp" />
+    <ClCompile Include="math\regressions_stats.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
