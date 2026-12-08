@@ -174,12 +174,7 @@ double StatEngine::calculateUnivariate(
         throw std::out_of_range("Одномерная статистика не найдена: " + name);
     }
 
-    if (auto cached = sample.GetCachedStat(name); cached.has_value()) {
-        return *cached;
-    }
-
     double value = it->second->calculate(sample);
-    sample.SetCachedStat(name, value);
     return value;
 }
 
@@ -193,14 +188,8 @@ std::map<std::string, double> StatEngine::calculateAllUnivariate(
 
     for (auto& [name, strategy] : univariateStats_) {
         try {
-            if (auto cached = sample.GetCachedStat(name); cached.has_value()) {
-                results[name] = *cached;
-            }
-            else {
-                double value = strategy->calculate(sample);
-                sample.SetCachedStat(name, value);
-                results[name] = value;
-            }
+            double value = strategy->calculate(sample);
+            results[name] = value;
         }
         catch (const std::exception& e) {
             if (errors) {
@@ -226,6 +215,28 @@ NormalityTestResult StatEngine::calculateNormality(
         throw std::out_of_range("Тест на нормальность не найден: " + name);
     }
     return it->second->calculate(sample);
+}
+
+std::map<std::string, NormalityTestResult> StatEngine::calculateAllNormality(
+    const DataSample& sample,
+    std::map<std::string, std::string>* errors) const {
+    std::map<std::string, NormalityTestResult> results;
+    if (errors) {
+        errors->clear();
+    }
+
+    for (auto& [name, test] : normalityTests_) {
+        try {
+            results[name] = test->calculate(sample);
+        }
+        catch (const std::exception& e) {
+            if (errors) {
+                (*errors)[name] = e.what();
+            }
+        }
+    }
+
+    return results;
 }
 
 

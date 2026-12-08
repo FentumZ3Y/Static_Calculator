@@ -40,6 +40,9 @@ public:
     // Гистограмма и тесты на нормальность
     HistogramResult buildHistogram(const DataSample& sample) const;
     NormalityTestResult calculateNormality(const std::string& name, const DataSample& sample) const;
+    std::map<std::string, NormalityTestResult> calculateAllNormality(
+        const DataSample& sample,
+        std::map<std::string, std::string>* errors = nullptr) const;
 
     // Двухвыборочный анализ (корреляции и регрессия)
     double calculateBivariate(
