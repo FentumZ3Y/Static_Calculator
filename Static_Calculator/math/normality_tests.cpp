@@ -35,20 +35,17 @@ NormalityTestResult JarqueBeraTest::calculate(const DataSample& sample) const {
     return res;
 }
 
-PearsonChiSquareTest::PearsonChiSquareTest(double alpha, int binCount)
-    : alpha_(alpha), binCount_(binCount) {
+PearsonChiSquareTest::PearsonChiSquareTest(double alpha)
+    : alpha_(alpha) {
     if (alpha <= 0.0 || alpha >= 1.0) {
         throw std::invalid_argument("Уровень значимости alpha должен лежать в интервале (0; 1).");
-    }
-    if (binCount < 0 || (binCount > 0 && binCount < 4)) {
-        throw std::invalid_argument("Для критерия хи-квадрат число интервалов должно быть 0 или >= 4.");
     }
 }
 
 NormalityTestResult PearsonChiSquareTest::calculate(const DataSample& sample) const {
     int n = static_cast<int>(sample.GetSelection().size());
-    if (n < 20) {
-        throw std::invalid_argument("Для критерия хи-квадрат Пирсона требуется минимум 20 элементов.");
+    if (n < 30) {
+        throw std::invalid_argument("Для критерия хи-квадрат Пирсона требуется минимум 30 элементов.");
     }
 
     double mean = MeanStat().calculate(sample);
@@ -57,7 +54,7 @@ NormalityTestResult PearsonChiSquareTest::calculate(const DataSample& sample) co
         throw std::domain_error("Критерий хи-квадрат не определён: нулевая дисперсия выборки.");
     }
 
-    HistogramResult hist = HistogramBuilder(binCount_).build(sample);
+    HistogramResult hist = HistogramBuilder().build(sample);
     int k = static_cast<int>(hist.bins.size());
 
     std::vector<double> observed(k);
@@ -69,16 +66,16 @@ NormalityTestResult PearsonChiSquareTest::calculate(const DataSample& sample) co
         double prob = 0.0;
         if (i == 0) {
             double zUpper = (hist.bins[i].upperBound - mean) / stdDev;
-            prob = normalCdf(zUpper);
+            prob = (1.0 + std::erf(zUpper / std::sqrt(2.0))) / 2.0;
         }
         else if (i == k - 1) {
             double zLower = (hist.bins[i].lowerBound - mean) / stdDev;
-            prob = 1.0 - normalCdf(zLower);
+            prob = 1.0 - (1.0 + std::erf(zLower / std::sqrt(2.0))) / 2.0;
         }
         else {
             double zLower = (hist.bins[i].lowerBound - mean) / stdDev;
             double zUpper = (hist.bins[i].upperBound - mean) / stdDev;
-            prob = normalCdf(zUpper) - normalCdf(zLower);
+            prob = (1.0 + std::erf(zUpper / std::sqrt(2.0))) / 2.0 - (1.0 + std::erf(zLower / std::sqrt(2.0))) / 2.0;
         }
 
         expected[i] = n * prob;
@@ -114,7 +111,7 @@ NormalityTestResult PearsonChiSquareTest::calculate(const DataSample& sample) co
 
     int m = static_cast<int>(mergedExp.size());
     if (m < 4) {
-        throw std::domain_error("Недостаточно интервалов после объединения (нужно минимум 4 для df >= 1).");
+        throw std::domain_error("Критерий хи - квадрат Пирсона неприменим к этой выборке из - за малого объёма данных или сильных выбросов. Увеличьте выборку или используйте другой тест");
     }
 
     double chi2 = 0.0;
@@ -134,10 +131,6 @@ NormalityTestResult PearsonChiSquareTest::calculate(const DataSample& sample) co
     res.degreesOfFreedom = df;
     res.isNormal = (pValue >= alpha_);
     return res;
-}
-
-double PearsonChiSquareTest::normalCdf(double z) {
-    return 0.5 * (1.0 + std::erf(z / std::sqrt(2.0)));
 }
 
 double PearsonChiSquareTest::regularizedGammaQ(double a, double x) {

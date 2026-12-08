@@ -5,11 +5,7 @@
 
 class HistogramBuilder {
 public:
-    // binCount == 0 — автоматический расчёт числа интервалов по формуле Стёрджеса
-    explicit HistogramBuilder(int binCount = 0);
+    explicit HistogramBuilder();
 
     HistogramResult build(const DataSample& sample) const;
-
-private:
-    int binCount_;
 };

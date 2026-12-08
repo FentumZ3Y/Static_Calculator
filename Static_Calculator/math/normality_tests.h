@@ -16,16 +16,13 @@ private:
 
 class PearsonChiSquareTest : public INormalityTest {
 public:
-    // binCount == 0 — автоматическое разбиение по формуле Стёрджеса
-    explicit PearsonChiSquareTest(double alpha = 0.05, int binCount = 0);
+    explicit PearsonChiSquareTest(double alpha = 0.05);
     ~PearsonChiSquareTest() override = default;
 
     NormalityTestResult calculate(const DataSample& sample) const override;
 
 private:
-    static double normalCdf(double z);
     static double regularizedGammaQ(double a, double x);
 
     double alpha_;
-    int binCount_;
 };

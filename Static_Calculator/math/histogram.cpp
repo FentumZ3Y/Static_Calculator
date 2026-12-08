@@ -6,11 +6,8 @@
 #include <stdexcept>
 #include <vector>
 
-HistogramBuilder::HistogramBuilder(int binCount) : binCount_(binCount) {
-    if (binCount < 0) {
-        throw std::invalid_argument("Количество интервалов не может быть отрицательным.");
-    }
-}
+
+HistogramBuilder::HistogramBuilder() {}
 
 HistogramResult HistogramBuilder::build(const DataSample& sample) const {
     const std::vector<double>& data = sample.GetSelection();
@@ -25,7 +22,7 @@ HistogramResult HistogramBuilder::build(const DataSample& sample) const {
         throw std::domain_error("Невозможно построить интервальный ряд: все элементы выборки одинаковы.");
     }
 
-    int k = (binCount_ > 0) ? binCount_ : std::max(1, 1 + static_cast<int>(std::floor(std::log2(n))));
+    int k = std::max(1, 1 + static_cast<int>(std::floor(std::log2(n))));
 
     double width = (maxVal - minVal) / k;
 
