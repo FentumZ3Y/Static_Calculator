@@ -15,7 +15,7 @@ double PearsonCorrelation::calculate(const DataSample& sampleX, const DataSample
     }
 
     // уже проверено, что у них одинаковый размер
-    int n = x.size();
+    int n = static_cast<int>(x.size());
     if (n < 2) {
         throw MathDomainException("Для расчёта корреляции Пирсона требуется минимум 2 элемента в каждой выборке.");
     }
@@ -76,7 +76,7 @@ double PearsonCorrelation::calculate(const DataSample& sampleX, const DataSample
 
 
 std::vector<double> SpearmanCorrelation::computeRanks(const std::vector<double>& values) {
-    int n = values.size();
+    int n = static_cast<int>(values.size());
     std::vector<int> indices(n);
     std::iota(indices.begin(), indices.end(), int{ 0 });
 
@@ -112,7 +112,7 @@ double SpearmanCorrelation::calculate(const DataSample& sampleX, const DataSampl
         throw MathDomainException("Для расчёта корреляции Спирмена выборки должны иметь одинаковый размер.");
     }
 
-    int n = x.size();
+    int n = static_cast<int>(x.size());
     if (n < 2) {
         throw MathDomainException("Для расчёта корреляции Спирмена требуется минимум 2 элемента в каждой выборке.");
     }

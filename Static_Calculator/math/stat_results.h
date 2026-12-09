@@ -1,5 +1,8 @@
 #pragma once
 
+#include <vector>
+#include <string>
+
 struct AnovaResult {
     double fStat = 0.0;
     double pValue = 1.0;

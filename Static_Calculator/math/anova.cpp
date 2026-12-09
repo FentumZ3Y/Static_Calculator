@@ -37,7 +37,7 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 			sm = std::accumulate(selection.begin(), selection.end(), 0.0);
 			samples[i].SetCachedStat("Mean", sm);
 		}
-		c = selection.size();
+		c = static_cast<int>(selection.size());
 		means.push_back(sm / c);
 		grandMean += sm;
 		count += c;
@@ -46,8 +46,8 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 
 	if (count <= samples.size()) throw MathDomainException("Недостаточное число элементов в выборках для расчёта дисперсионного анализа");
 
-	res.dfBetween = samples.size() - 1;
-	res.dfWithin = count - samples.size();
+	res.dfBetween = static_cast<int>(samples.size()) - 1;
+	res.dfWithin = count - static_cast<int>(samples.size());
 
 
 	// межгрупповая дисперсия
@@ -58,7 +58,7 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 	// подсчёт сумм квадратов
 	for (int i = 0; i < samples.size(); i++) {
 		const std::vector<double>& selection = samples[i].GetSelection();
-		c = selection.size();
+		c = static_cast<int>(selection.size());
 		MSb += c * std::pow(means[i] - grandMean, 2);
 
 		for (int j = 0; j < c; j++) {

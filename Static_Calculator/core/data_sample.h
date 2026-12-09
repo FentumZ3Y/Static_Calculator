@@ -15,10 +15,10 @@ public:
     const std::vector<double>& GetSelection() const noexcept;
     const std::vector<double>& GetSortSelection() const;
     const std::string& GetName() const noexcept;
-    size_t Size() const noexcept;
+    int Size() const noexcept;
 
     void SetName(std::string newName);
-    void ChangeElement(size_t index, double value);
+    void ChangeElement(int index, double value);
     void AddElement(double value);
 
     std::optional<double> GetCachedStat(const std::string& key) const;

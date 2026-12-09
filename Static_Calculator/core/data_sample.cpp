@@ -29,8 +29,8 @@ const std::string& DataSample::GetName() const noexcept {
     return name;
 }
 
-size_t DataSample::Size() const noexcept {
-    return selection.size();
+int DataSample::Size() const noexcept {
+    return static_cast<int>(selection.size());
 }
 
 
@@ -42,7 +42,7 @@ void DataSample::SetName(std::string newName) {
     name = std::move(newName);
 }
 
-void DataSample::ChangeElement(size_t index, double value) {
+void DataSample::ChangeElement(int index, double value) {
     if (index >= selection.size()) {
         throw std::out_of_range("Индекс элемента выходит за пределы выборки.");
     }
