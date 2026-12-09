@@ -4,7 +4,6 @@
 #include <iomanip>
 #include <numeric>
 #include <sstream>
-#include <stdexcept>
 
 RegressionResult LinearRegression::calculate(const DataSample& sampleX, const DataSample& sampleY) const {
     const std::vector<double>& x = sampleX.GetSelection();

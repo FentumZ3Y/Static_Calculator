@@ -1,7 +1,6 @@
 #pragma once
 
 #include "i_stat_strategy.h"
-#include <vector>
 
 class PearsonCorrelation : public IBivariateStat {
 public:

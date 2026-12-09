@@ -1,7 +1,6 @@
 #include "data_sample.h"
 
 #include <algorithm>
-#include <stdexcept>
 #include <utility>
 
 DataSample::DataSample(std::vector<double> data, std::string sampleName)

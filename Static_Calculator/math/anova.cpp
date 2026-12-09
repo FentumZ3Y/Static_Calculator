@@ -2,7 +2,6 @@
 
 #include <numeric>
 #include <cmath>
-#include <stdexcept>
 #include <limits>
 
 

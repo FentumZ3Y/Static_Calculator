@@ -2,11 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
-#include <map>
 #include <numeric>
-#include <stdexcept>
-#include <string>
-#include <vector>
 
 double MinStat::calculate(const DataSample& sample) const {
     if (auto cached = sample.GetCachedStat("Min"); cached.has_value()) {

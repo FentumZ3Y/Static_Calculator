@@ -4,8 +4,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <stdexcept>
-#include <vector>
 
 JarqueBeraTest::JarqueBeraTest(double alpha) : alpha_(alpha) {
     if (alpha <= 0.0 || alpha >= 1.0) {
