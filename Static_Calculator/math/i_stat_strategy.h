@@ -2,6 +2,7 @@
 #include "stat_results.h"
 #include "../core/data_sample.h"
 #include "../core/exceptions.h"
+#include <functional>
 
 class IUnivariateStat {
 public:
@@ -19,9 +20,9 @@ public:
 
 class IMultivariateStat {
 public:
-	virtual AnovaResult calculate(const std::vector<DataSample>& samples) const = 0;
-	IMultivariateStat();
-	virtual ~IMultivariateStat();
+	virtual ~IMultivariateStat() = default;
+
+	virtual AnovaResult calculate(const std::vector<std::reference_wrapper<const DataSample>>& samples) const = 0;
 };
 
 class IRegressionModel {

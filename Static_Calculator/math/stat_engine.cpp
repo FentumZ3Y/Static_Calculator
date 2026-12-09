@@ -290,7 +290,7 @@ RegressionResult StatEngine::calculateRegression(
 
 AnovaResult StatEngine::calculateMultivariate(
     const std::string& name,
-    const std::vector<DataSample>& samples) const {
+    const std::vector<std::reference_wrapper<const DataSample>>& samples) const {
     auto it = multivariateStats_.find(name);
     if (it == multivariateStats_.end()) {
         throw std::out_of_range("Многовыборочный анализ не найден: " + name);

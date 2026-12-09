@@ -12,7 +12,7 @@ Anova::Anova(double alpha) : IMultivariateStat() {
 }
 
 
-AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
+AnovaResult Anova::calculate(const std::vector<std::reference_wrapper<const DataSample>>& samples) const {
 	if (samples.size() < 2) throw MathDomainException("Для дисперсионного анализа нужно как минимум 2 выборки");
 
 	AnovaResult res;
@@ -28,14 +28,14 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 
 	// подсчёт средних
 	for (int i = 0; i < samples.size(); i++) {
-		const std::vector<double>& selection = samples[i].GetSelection();
+		const std::vector<double>& selection = samples[i].get().GetSelection();
 
-		if (samples[i].GetCachedStat("Mean").has_value()) {
-			sm = *samples[i].GetCachedStat("Mean");
+		if (samples[i].get().GetCachedStat("Mean").has_value()) {
+			sm = *samples[i].get().GetCachedStat("Mean");
 		}
 		else {
 			sm = std::accumulate(selection.begin(), selection.end(), 0.0);
-			samples[i].SetCachedStat("Mean", sm);
+			samples[i].get().SetCachedStat("Mean", sm);
 		}
 		c = static_cast<int>(selection.size());
 		means.push_back(sm / c);
@@ -57,7 +57,7 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 
 	// подсчёт сумм квадратов
 	for (int i = 0; i < samples.size(); i++) {
-		const std::vector<double>& selection = samples[i].GetSelection();
+		const std::vector<double>& selection = samples[i].get().GetSelection();
 		c = static_cast<int>(selection.size());
 		MSb += c * std::pow(means[i] - grandMean, 2);
 

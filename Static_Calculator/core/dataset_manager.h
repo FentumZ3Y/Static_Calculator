@@ -23,7 +23,7 @@ public:
 
     const DataSample& getSample(const std::string& name) const;
     DataSample& getSample(const std::string& name);
-    std::vector<DataSample> getSamples(const std::vector<std::string>& names) const;
+    std::vector<std::reference_wrapper<const DataSample>> getSamples(const std::vector<std::string>& names) const;
 
     void setActiveSample(const std::string& name);
     bool hasActiveSample() const;

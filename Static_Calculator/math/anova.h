@@ -11,7 +11,7 @@ public:
     explicit Anova(double alpha = 0.05);
     ~Anova() override = default;
 
-    AnovaResult calculate(const std::vector<DataSample>& samples) const override;
+    AnovaResult calculate(const std::vector<std::reference_wrapper<const DataSample>>& samples) const override;
 
 private:
     double alpha_;

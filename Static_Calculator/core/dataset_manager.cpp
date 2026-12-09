@@ -120,11 +120,12 @@ DataSample& DatasetManager::getSample(const std::string& name) {
     return it->second;
 }
 
-std::vector<DataSample> DatasetManager::getSamples(const std::vector<std::string>& names) const {
-    std::vector<DataSample> result;
+std::vector<std::reference_wrapper<const DataSample>> DatasetManager::getSamples(
+    const std::vector<std::string>& names) const {
+    std::vector<std::reference_wrapper<const DataSample>> result;
     result.reserve(names.size());
     for (const std::string& name : names) {
-        result.push_back(getSample(name));
+        result.push_back(std::cref(getSample(name)));
     }
     return result;
 }

@@ -61,7 +61,7 @@ public:
     // Многовыборочный анализ (ANOVA)
     AnovaResult calculateMultivariate(
         const std::string& name,
-        const std::vector<DataSample>& samples) const;
+        const std::vector<std::reference_wrapper<const DataSample>>& samples) const;
 
 private:
     void registerDefaultStrategies();
