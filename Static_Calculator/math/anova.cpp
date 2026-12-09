@@ -7,13 +7,13 @@
 
 
 Anova::Anova(double alpha) : IMultivariateStat() {
-	if (alpha <= 0 || alpha >= 1) throw std::out_of_range("alpha выходит за границы диапазона (0;1)");
+	if (alpha <= 0 || alpha >= 1) throw MathDomainException("alpha выходит за границы диапазона (0;1)");
 	this->alpha_ = alpha;
 }
 
 
 AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
-	if (samples.size() < 2) throw std::invalid_argument("Для дисперсионного анализа нужно как минимум 2 выборки");
+	if (samples.size() < 2) throw MathDomainException("Для дисперсионного анализа нужно как минимум 2 выборки");
 
 	AnovaResult res;
 
@@ -44,7 +44,7 @@ AnovaResult Anova::calculate(const std::vector<DataSample>& samples) const {
 	}
 	grandMean /= count;
 
-	if (count <= samples.size()) throw std::invalid_argument("Недостаточное число элементов в выборках для расчёта дисперсионного анализа");
+	if (count <= samples.size()) throw MathDomainException("Недостаточное число элементов в выборках для расчёта дисперсионного анализа");
 
 	res.dfBetween = samples.size() - 1;
 	res.dfWithin = count - samples.size();

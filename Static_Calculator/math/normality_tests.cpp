@@ -9,14 +9,14 @@
 
 JarqueBeraTest::JarqueBeraTest(double alpha) : alpha_(alpha) {
     if (alpha <= 0.0 || alpha >= 1.0) {
-        throw std::invalid_argument("Уровень значимости alpha должен лежать в интервале (0; 1).");
+        throw MathDomainException("Уровень значимости alpha должен лежать в интервале (0; 1).");
     }
 }
 
 NormalityTestResult JarqueBeraTest::calculate(const DataSample& sample) const {
     int n = static_cast<int>(sample.GetSelection().size());
     if (n < 4) {
-        throw std::invalid_argument("Для теста Харке-Бера требуется минимум 4 элемента.");
+        throw MathDomainException("Для теста Харке-Бера требуется минимум 4 элемента.");
     }
 
     double skew = SkewnessStat().calculate(sample);
@@ -38,20 +38,20 @@ NormalityTestResult JarqueBeraTest::calculate(const DataSample& sample) const {
 PearsonChiSquareTest::PearsonChiSquareTest(double alpha)
     : alpha_(alpha) {
     if (alpha <= 0.0 || alpha >= 1.0) {
-        throw std::invalid_argument("Уровень значимости alpha должен лежать в интервале (0; 1).");
+        throw MathDomainException("Уровень значимости alpha должен лежать в интервале (0; 1).");
     }
 }
 
 NormalityTestResult PearsonChiSquareTest::calculate(const DataSample& sample) const {
     int n = static_cast<int>(sample.GetSelection().size());
     if (n < 30) {
-        throw std::invalid_argument("Для критерия хи-квадрат Пирсона требуется минимум 30 элементов.");
+        throw MathDomainException("Для критерия хи-квадрат Пирсона требуется минимум 30 элементов.");
     }
 
     double mean = MeanStat().calculate(sample);
     double stdDev = StdDevStat(true).calculate(sample);
     if (stdDev <= 0.0) {
-        throw std::domain_error("Критерий хи-квадрат не определён: нулевая дисперсия выборки.");
+        throw MathDomainException("Критерий хи-квадрат не определён: нулевая дисперсия выборки.");
     }
 
     HistogramResult hist = HistogramBuilder().build(sample);
@@ -111,7 +111,7 @@ NormalityTestResult PearsonChiSquareTest::calculate(const DataSample& sample) co
 
     int m = static_cast<int>(mergedExp.size());
     if (m < 4) {
-        throw std::domain_error("Критерий хи - квадрат Пирсона неприменим к этой выборке из - за малого объёма данных или сильных выбросов. Увеличьте выборку или используйте другой тест");
+        throw MathDomainException("Критерий хи - квадрат Пирсона неприменим к этой выборке из - за малого объёма данных или сильных выбросов. Увеличьте выборку или используйте другой тест");
     }
 
     double chi2 = 0.0;

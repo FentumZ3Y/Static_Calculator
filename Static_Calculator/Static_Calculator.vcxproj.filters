@@ -27,19 +27,28 @@
     <ClInclude Include="math\correlation_stats.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="math\stat_result.h">
+    <ClInclude Include="math\stat_results.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="math\descriptive_stats.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="math\regresions_stats.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="math\histogram.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="math\normality_tests.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="math\regressions_stats.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="math\stat_engine.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="core\dataset_manager.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="core\exceptions.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
@@ -63,6 +72,15 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="math\normality_tests.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="math\stat_engine.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="core\dataset_manager.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="tui\main.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>

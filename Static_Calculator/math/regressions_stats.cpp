@@ -11,12 +11,12 @@ RegressionResult LinearRegression::calculate(const DataSample& sampleX, const Da
     const std::vector<double>& y = sampleY.GetSelection();
 
     if (x.size() != y.size()) {
-        throw std::invalid_argument("Для линейной регрессии выборки должны иметь одинаковый размер.");
+        throw MathDomainException("Для линейной регрессии выборки должны иметь одинаковый размер.");
     }
 
     int n = static_cast<int>(x.size());
     if (n < 2) {
-        throw std::invalid_argument("Для линейной регрессии требуется минимум 2 элемента в каждой выборке.");
+        throw MathDomainException("Для линейной регрессии требуется минимум 2 элемента в каждой выборке.");
     }
 
     double meanX = 0.0;
@@ -66,7 +66,7 @@ RegressionResult LinearRegression::calculate(const DataSample& sampleX, const Da
     }
 
     if (sxx <= 0.0) {
-        throw std::domain_error("Линейная регрессия не определена: выборка X имеет нулевую дисперсию.");
+        throw MathDomainException("Линейная регрессия не определена: выборка X имеет нулевую дисперсию.");
     }
 
     double a = sxy / sxx;

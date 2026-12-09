@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include "exceptions.h"
+
 class DataSample {
 public:
     DataSample() = delete;

@@ -11,15 +11,13 @@ double PearsonCorrelation::calculate(const DataSample& sampleX, const DataSample
     const std::vector<double>& y = sampleY.GetSelection();
 
     if (x.size() != y.size()) {
-        throw std::invalid_argument(
-            "Для расчёта корреляции Пирсона выборки должны иметь одинаковый размер.");
+        throw MathDomainException("Для расчёта корреляции Пирсона выборки должны иметь одинаковый размер.");
     }
 
     // уже проверено, что у них одинаковый размер
     int n = x.size();
     if (n < 2) {
-        throw std::invalid_argument(
-            "Для расчёта корреляции Пирсона требуется минимум 2 элемента в каждой выборке.");
+        throw MathDomainException("Для расчёта корреляции Пирсона требуется минимум 2 элемента в каждой выборке.");
     }
 
     double meanX = 0.0;
@@ -69,8 +67,7 @@ double PearsonCorrelation::calculate(const DataSample& sampleX, const DataSample
     }
 
     if (sxx <= 0.0 || syy <= 0.0) {
-        throw std::domain_error(
-            "Корреляция Пирсона не определена: одна из выборок имеет нулевую дисперсию.");
+        throw MathDomainException("Корреляция Пирсона не определена : одна из выборок имеет нулевую дисперсию.");
     }
 
     const double r = sxy / (std::sqrt(sxx) * std::sqrt(syy));
@@ -112,12 +109,12 @@ double SpearmanCorrelation::calculate(const DataSample& sampleX, const DataSampl
     const std::vector<double>& y = sampleY.GetSelection();
 
     if (x.size() != y.size()) {
-        throw std::invalid_argument("Для расчёта корреляции Спирмена выборки должны иметь одинаковый размер.");
+        throw MathDomainException("Для расчёта корреляции Спирмена выборки должны иметь одинаковый размер.");
     }
 
     int n = x.size();
     if (n < 2) {
-        throw std::invalid_argument("Для расчёта корреляции Спирмена требуется минимум 2 элемента в каждой выборке.");
+        throw MathDomainException("Для расчёта корреляции Спирмена требуется минимум 2 элемента в каждой выборке.");
     }
 
      std::vector<double> ranksX = computeRanks(x);
@@ -139,7 +136,7 @@ double SpearmanCorrelation::calculate(const DataSample& sampleX, const DataSampl
     }
 
     if (sxx == 0.0 || syy == 0.0) {
-        throw std::domain_error("Корреляция Спирмена не определена: одна из выборок состоит из одинаковых значений.");
+        throw MathDomainException("Корреляция Спирмена не определена: одна из выборок состоит из одинаковых значений.");
     }
 
     const double rho = sxy / (std::sqrt(sxx) * std::sqrt(syy));
@@ -152,12 +149,12 @@ double KendallCorrelation::calculate(const DataSample& sampleX, const DataSample
     const std::vector<double>& y = sampleY.GetSelection();
 
     if (x.size() != y.size()) {
-        throw std::invalid_argument("Для расчёта корреляции Кендалла выборки должны иметь одинаковый размер.");
+        throw MathDomainException("Для расчёта корреляции Кендалла выборки должны иметь одинаковый размер.");
     }
 
     const std::size_t n = x.size();
     if (n < 2) {
-        throw std::invalid_argument("Для расчёта корреляции Кендалла требуется минимум 2 элемента в каждой выборке.");
+        throw MathDomainException("Для расчёта корреляции Кендалла требуется минимум 2 элемента в каждой выборке.");
     }
 
     int concordant = 0;
@@ -192,7 +189,7 @@ double KendallCorrelation::calculate(const DataSample& sampleX, const DataSample
     double denY = concordant + discordant + tiesY;
 
     if (denX == 0 || denY == 0) {
-        throw std::domain_error("Корреляция Кендалла не определена: одна из выборок состоит из одинаковых значений.");
+        throw MathDomainException("Корреляция Кендалла не определена: одна из выборок состоит из одинаковых значений.");
     }
 
     double numerator = concordant - discordant;

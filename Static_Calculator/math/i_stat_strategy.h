@@ -1,6 +1,7 @@
 #pragma once
-#include "stat_result.h"
-
+#include "stat_results.h"
+#include "../core/data_sample.h"
+#include "../core/exceptions.h"
 
 class IUnivariateStat {
 public:

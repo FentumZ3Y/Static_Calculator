@@ -14,8 +14,7 @@
 
 StatEngine::StatEngine(double alpha) : alpha_(alpha) {
     if (alpha <= 0.0 || alpha >= 1.0) {
-        throw std::invalid_argument(
-            "Уровень значимости alpha должен лежать в интервале (0; 1).");
+        throw MathDomainException("Уровень значимости alpha должен лежать в интервале (0; 1).");
     }
     registerDefaultStrategies();
 }
@@ -106,8 +105,7 @@ void StatEngine::registerMultivariate(
 
 void StatEngine::setSignificanceLevel(double alpha) {
     if (alpha <= 0.0 || alpha >= 1.0) {
-        throw std::invalid_argument(
-            "Уровень значимости alpha должен лежать в интервале (0; 1).");
+        throw MathDomainException("Уровень значимости alpha должен лежать в интервале (0; 1).");
     }
     alpha_ = alpha;
     registerAlphaDependentTests();
@@ -191,7 +189,7 @@ std::map<std::string, double> StatEngine::calculateAllUnivariate(
             double value = strategy->calculate(sample);
             results[name] = value;
         }
-        catch (const std::exception& e) {
+        catch (const MathDomainException& e) {
             if (errors) {
                 (*errors)[name] = e.what();
             }
@@ -229,7 +227,7 @@ std::map<std::string, NormalityTestResult> StatEngine::calculateAllNormality(
         try {
             results[name] = test->calculate(sample);
         }
-        catch (const std::exception& e) {
+        catch (const MathDomainException& e) {
             if (errors) {
                 (*errors)[name] = e.what();
             }
@@ -265,7 +263,7 @@ std::map<std::string, double> StatEngine::calculateAllBivariate(
         try {
             results[name] = strategy->calculate(sampleX, sampleY);
         }
-        catch (const std::exception& e) {
+        catch (const MathDomainException& e) {
             if (errors) {
                 (*errors)[name] = e.what();
             }

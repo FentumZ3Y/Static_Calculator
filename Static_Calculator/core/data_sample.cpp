@@ -7,7 +7,7 @@
 DataSample::DataSample(std::vector<double> data, std::string sampleName)
     : name(std::move(sampleName)), selection(std::move(data)) {
     if (selection.empty()) {
-        throw std::invalid_argument("Выборка не может быть пустой.");
+        throw DatasetException("Выборка не может быть пустой.");
     }
 }
 
@@ -37,7 +37,7 @@ size_t DataSample::Size() const noexcept {
 
 void DataSample::SetName(std::string newName) {
     if (newName.empty()) {
-        throw std::invalid_argument("Имя выборки не может быть пустым.");
+        throw DatasetException("Имя выборки не может быть пустым.");
     }
     name = std::move(newName);
 }

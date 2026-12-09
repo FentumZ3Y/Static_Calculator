@@ -3,7 +3,6 @@
 #include <cstddef>
 #include <vector>
 
-#include "../core/data_sample.h"
 #include "i_stat_strategy.h"
 
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -19,17 +19,21 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="core\dataset_manager.h" />
     <ClInclude Include="core\data_sample.h" />
+    <ClInclude Include="core\exceptions.h" />
     <ClInclude Include="math\anova.h" />
     <ClInclude Include="math\correlation_stats.h" />
     <ClInclude Include="math\descriptive_stats.h" />
     <ClInclude Include="math\histogram.h" />
     <ClInclude Include="math\i_stat_strategy.h" />
     <ClInclude Include="math\normality_tests.h" />
-    <ClInclude Include="math\regresions_stats.h" />
-    <ClInclude Include="math\stat_result.h" />
+    <ClInclude Include="math\regressions_stats.h" />
+    <ClInclude Include="math\stat_engine.h" />
+    <ClInclude Include="math\stat_results.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="core\dataset_manager.cpp" />
     <ClCompile Include="core\data_sample.cpp" />
     <ClCompile Include="math\anova.cpp" />
     <ClCompile Include="math\correlation_stats..cpp" />
@@ -37,6 +41,8 @@
     <ClCompile Include="math\histogram.cpp" />
     <ClCompile Include="math\normality_tests.cpp" />
     <ClCompile Include="math\regressions_stats.cpp" />
+    <ClCompile Include="math\stat_engine.cpp" />
+    <ClCompile Include="tui\main.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

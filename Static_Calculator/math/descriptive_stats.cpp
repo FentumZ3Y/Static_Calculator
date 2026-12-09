@@ -15,7 +15,7 @@ double MinStat::calculate(const DataSample& sample) const {
 
     const std::vector<double>& data = sample.GetSelection();
     if (data.empty()) {
-        throw std::invalid_argument("Невозможно найти минимум пустой выборки.");
+        throw MathDomainException("Невозможно найти минимум пустой выборки.");
     }
 
     double minVal = *std::min_element(data.begin(), data.end());
@@ -30,7 +30,7 @@ double MaxStat::calculate(const DataSample& sample) const {
 
     const std::vector<double>& data = sample.GetSelection();
     if (data.empty()) {
-        throw std::invalid_argument("Невозможно найти максимум пустой выборки.");
+        throw MathDomainException("Невозможно найти максимум пустой выборки.");
     }
 
     double maxVal = *std::max_element(data.begin(), data.end());
@@ -55,7 +55,7 @@ double MeanStat::calculate(const DataSample& sample) const {
 
     const std::vector<double>& data = sample.GetSelection();
     if (data.empty()) {
-        throw std::invalid_argument("Невозможно найти среднее пустой выборки.");
+        throw MathDomainException("Невозможно найти среднее пустой выборки.");
     }
 
     double sum = std::accumulate(data.begin(), data.end(), 0.0);
@@ -72,7 +72,7 @@ double MedianStat::calculate(const DataSample& sample) const {
     const std::vector<double>& sorted = sample.GetSortSelection();
     int n = static_cast<int>(sorted.size());
     if (n == 0) {
-        throw std::invalid_argument("Невозможно найти медиану пустой выборки.");
+        throw MathDomainException("Невозможно найти медиану пустой выборки.");
     }
 
     double median = 0.0;
@@ -95,7 +95,7 @@ double ModeStat::calculate(const DataSample& sample) const {
     const std::vector<double>& data = sample.GetSelection();
     int n = static_cast<int>(data.size());
     if (n == 0) {
-        throw std::invalid_argument("Невозможно найти моду пустой выборки.");
+        throw MathDomainException("Невозможно найти моду пустой выборки.");
     }
 
     std::map<double, int> frequencies;
@@ -113,7 +113,7 @@ double ModeStat::calculate(const DataSample& sample) const {
     }
 
     if (n > 1 && maxFreq == 1) {
-        throw std::domain_error("Мода не определена: все элементы выборки уникальны.");
+        throw MathDomainException("Мода не определена: все элементы выборки уникальны.");
     }
 
     sample.SetCachedStat("Mode", mode);
@@ -135,7 +135,7 @@ double QuartileStat::calculate(const DataSample& sample) const {
     const std::vector<double>& sorted = sample.GetSortSelection();
     int n = static_cast<int>(sorted.size());
     if (n == 0) {
-        throw std::invalid_argument("Невозможно вычислить квартиль пустой выборки.");
+        throw MathDomainException("Невозможно вычислить квартиль пустой выборки.");
     }
 
     double pos = (quartile_ * 0.25) * (n - 1);
@@ -173,10 +173,10 @@ double VarianceStat::calculate(const DataSample& sample) const {
     const std::vector<double>& data = sample.GetSelection();
     int n = static_cast<int>(data.size());
     if (unbiased_ && n < 2) {
-        throw std::invalid_argument("Для исправленной дисперсии требуется минимум 2 элемента.");
+        throw MathDomainException("Для исправленной дисперсии требуется минимум 2 элемента.");
     }
     if (!unbiased_ && n < 1) {
-        throw std::invalid_argument("Выборка пуста.");
+        throw MathDomainException("Выборка пуста.");
     }
 
     double sumSq = 0.0;
@@ -219,12 +219,12 @@ double SkewnessStat::calculate(const DataSample& sample) const {
     const std::vector<double>& data = sample.GetSelection();
     int n = static_cast<int>(data.size());
     if (n < 3) {
-        throw std::invalid_argument("Для коэффициента асимметрии требуется минимум 3 элемента.");
+        throw MathDomainException("Для коэффициента асимметрии требуется минимум 3 элемента.");
     }
 
     double popVar = VarianceStat(false).calculate(sample);
     if (popVar <= 0.0) {
-        throw std::domain_error("Коэффициент асимметрии не определён: нулевая дисперсия выборки.");
+        throw MathDomainException("Коэффициент асимметрии не определён: нулевая дисперсия выборки.");
     }
 
     double mean = MeanStat().calculate(sample);
@@ -250,14 +250,12 @@ double KurtosisStat::calculate(const DataSample& sample) const {
     const std::vector<double>& data = sample.GetSelection();
     int n = static_cast<int>(data.size());
     if (n < 4) {
-        throw std::invalid_argument(
-            "Для коэффициента эксцесса требуется минимум 4 элемента.");
+        throw MathDomainException("Для коэффициента эксцесса требуется минимум 4 элемента.");
     }
 
     double popVar = VarianceStat(false).calculate(sample);
     if (popVar <= 0.0) {
-        throw std::domain_error(
-            "Коэффициент эксцесса не определён: нулевая дисперсия выборки.");
+        throw MathDomainException("Коэффициент эксцесса не определён: нулевая дисперсия выборки.");
     }
 
     double mean = MeanStat().calculate(sample);

@@ -13,13 +13,13 @@ HistogramResult HistogramBuilder::build(const DataSample& sample) const {
     const std::vector<double>& data = sample.GetSelection();
     int n = static_cast<int>(data.size());
     if (n < 2) {
-        throw std::invalid_argument("Для построения интервального ряда требуется минимум 2 элемента.");
+        throw MathDomainException("Для построения интервального ряда требуется минимум 2 элемента.");
     }
 
     double minVal = MinStat().calculate(sample);
     double maxVal = MaxStat().calculate(sample);
     if (maxVal <= minVal) {
-        throw std::domain_error("Невозможно построить интервальный ряд: все элементы выборки одинаковы.");
+        throw MathDomainException("Невозможно построить интервальный ряд: все элементы выборки одинаковы.");
     }
 
     int k = std::max(1, 1 + static_cast<int>(std::floor(std::log2(n))));
