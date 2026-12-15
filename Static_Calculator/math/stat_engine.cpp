@@ -1,6 +1,5 @@
 #include "stat_engine.h"
 
-#include <stdexcept>
 #include <utility>
 
 #include "anova.h"
