@@ -3,10 +3,10 @@
 #include "i_stat_strategy.h"
 
 
-class Anova : public IMultivariateStat {
+class OneWayAnova : public IMultivariateStat {
 public:
-    explicit Anova(double alpha = 0.05);
-    ~Anova() override = default;
+    explicit OneWayAnova(double alpha = 0.05);
+    ~OneWayAnova() override = default;
 
     AnovaResult calculate(const std::vector<std::reference_wrapper<const DataSample>>& samples) const override;
 

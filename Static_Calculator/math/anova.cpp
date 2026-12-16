@@ -5,13 +5,13 @@
 #include <limits>
 
 
-Anova::Anova(double alpha) : IMultivariateStat() {
+OneWayAnova::OneWayAnova(double alpha) : IMultivariateStat() {
 	if (alpha <= 0 || alpha >= 1) throw MathDomainException("alpha выходит за границы диапазона (0;1)");
 	this->alpha_ = alpha;
 }
 
 
-AnovaResult Anova::calculate(const std::vector<std::reference_wrapper<const DataSample>>& samples) const {
+AnovaResult OneWayAnova::calculate(const std::vector<std::reference_wrapper<const DataSample>>& samples) const {
 	if (samples.size() < 2) throw MathDomainException("Для дисперсионного анализа нужно как минимум 2 выборки");
 
 	AnovaResult res;
@@ -87,7 +87,7 @@ AnovaResult Anova::calculate(const std::vector<std::reference_wrapper<const Data
 }
 
 
-double Anova::calcPValue(double dfBetween, double dfWithin, double fStat) const {
+double OneWayAnova::calcPValue(double dfBetween, double dfWithin, double fStat) const {
 	// Поиск p-значения
 	// вспомогательный переменные
 	double a = dfWithin / 2.0; double b = dfBetween / 2.0;
