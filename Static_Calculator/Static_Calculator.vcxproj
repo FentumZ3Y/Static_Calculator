@@ -24,6 +24,9 @@
     <ClInclude Include="core\exceptions.h" />
     <ClInclude Include="generators\distributions.h" />
     <ClInclude Include="generators\i_generator.h" />
+    <ClInclude Include="io\csv_file_handler.h" />
+    <ClInclude Include="io\i_file_handler.h" />
+    <ClInclude Include="io\txt_file_handler.h" />
     <ClInclude Include="math\anova.h" />
     <ClInclude Include="math\correlation_stats.h" />
     <ClInclude Include="math\descriptive_stats.h" />
@@ -33,11 +36,14 @@
     <ClInclude Include="math\regressions_stats.h" />
     <ClInclude Include="math\stat_engine.h" />
     <ClInclude Include="math\stat_results.h" />
+    <ClInclude Include="tui\console_ui.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\dataset_manager.cpp" />
     <ClCompile Include="core\data_sample.cpp" />
     <ClCompile Include="generators\distridutions.cpp" />
+    <ClCompile Include="io\csv_file_handler.cpp" />
+    <ClCompile Include="io\txt_file_handler.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="math\anova.cpp" />
     <ClCompile Include="math\correlation_stats..cpp" />
@@ -46,6 +52,7 @@
     <ClCompile Include="math\normality_tests.cpp" />
     <ClCompile Include="math\regressions_stats.cpp" />
     <ClCompile Include="math\stat_engine.cpp" />
+    <ClCompile Include="tui\console_ui.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
