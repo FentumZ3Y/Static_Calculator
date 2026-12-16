@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="controller\app_controller.h" />
     <ClInclude Include="core\dataset_manager.h" />
     <ClInclude Include="core\data_sample.h" />
     <ClInclude Include="core\exceptions.h" />
@@ -39,6 +40,7 @@
     <ClInclude Include="tui\console_ui.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="controller\app_controller.cpp" />
     <ClCompile Include="core\dataset_manager.cpp" />
     <ClCompile Include="core\data_sample.cpp" />
     <ClCompile Include="generators\distridutions.cpp" />

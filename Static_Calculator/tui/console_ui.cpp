@@ -21,6 +21,8 @@
 #include <windows.h>
 #endif
 
+
+
 void ConsoleUI::initConsole() const {
 #ifdef _WIN32
     if (isUtf8Charset()) {
@@ -63,6 +65,8 @@ void ConsoleUI::pause() const {
     }
 }
 
+
+
 void ConsoleUI::showHeader(const std::string& title) const {
     printSeparator('=', '+');
     int innerWidth = kLineWidth - 4;
@@ -89,19 +93,19 @@ void ConsoleUI::showMainMenu(const AppStatus& status) const {
     printSeparator('-', '+');
 
     printBoxLine("ДАННЫЕ И ФАЙЛЫ:");
-    printBoxLine("  [1] Управление выборками (просмотр, ввод, правка, удаление)");
-    printBoxLine("  [2] Генерация случайной выборки (равномерное / нормальное)");
-    printBoxLine("  [3] Работа с файлами (CSV / TXT и экспорт отчёта)");
+    printBoxLine("  [1] Управление выборками - просмотр, ввод, правка, удаление");
+    printBoxLine("  [2] Генерация случайной выборки - равномерное / нормальное");
+    printBoxLine("  [3] Работа с файлами - CSV / TXT и экспорт отчёта");
     printBoxLine("");
     printBoxLine("СТАТИСТИЧЕСКИЙ АНАЛИЗ:");
     printBoxLine("  [4] Описательная статистика активной выборки");
-    printBoxLine("  [5] Гистограмма и интервальный ряд (правило Стёрджеса)");
-    printBoxLine("  [6] Проверка на нормальность (Харке - Бера и хи-квадрат)");
-    printBoxLine("  [7] Двухвыборочный анализ (корреляции и линейная регрессия)");
-    printBoxLine("  [8] Однофакторный дисперсионный анализ (One-Way ANOVA)");
+    printBoxLine("  [5] Гистограмма и интервальный ряд - правило Стёрджеса");
+    printBoxLine("  [6] Проверка на нормальность - Харке-Бера и хи-квадрат");
+    printBoxLine("  [7] Двухвыборочный анализ - корреляции и линейная регрессия");
+    printBoxLine("  [8] Однофакторный дисперсионный анализ - One-Way ANOVA");
     printBoxLine("");
     printBoxLine("НАСТРОЙКИ И ВЫХОД:");
-    printBoxLine("  [9] Изменить уровень значимости (alpha)");
+    printBoxLine("  [9] Изменить уровень значимости alpha");
     printBoxLine("  [0] Выход");
     printSeparator('-', '+');
 }
@@ -109,12 +113,14 @@ void ConsoleUI::showMainMenu(const AppStatus& status) const {
 void ConsoleUI::showSubMenu(const std::string& title,
     const std::vector<std::string>& items) const {
     showHeader(title);
-    for (std::size_t i = 0; i < items.size(); ++i) {
+    for (int i = 0; i < items.size(); ++i) {
         printBoxLine("  [" + std::to_string(i + 1) + "] " + items[i]);
     }
     printBoxLine("  [0] Назад");
     printSeparator('-', '+');
 }
+
+
 
 void ConsoleUI::showInfo(const std::string& message) const {
     std::cout << "\n[ИНФО] " << message << "\n";
@@ -131,6 +137,8 @@ void ConsoleUI::showWarning(const std::string& message) const {
 void ConsoleUI::showError(const std::string& message) const {
     std::cout << "\n[ОШИБКА] " << message << "\n";
 }
+
+
 
 int ConsoleUI::readMenuChoice(int minChoice, int maxChoice) const {
     return readInt("Выберите пункт [" + std::to_string(minChoice) + ".." +
@@ -226,6 +234,8 @@ bool ConsoleUI::readYesNo(const std::string& prompt) const {
         std::cout << "[!] Введите 'y' (да) или 'n' (нет).\n";
     }
 }
+
+
 
 std::vector<double> ConsoleUI::readDoubleVector(const std::string& prompt) const {
     std::cout << "\n" << prompt << "\n";
@@ -365,6 +375,8 @@ std::vector<int> ConsoleUI::selectMultipleSamples(const std::vector<SampleSummar
     }
 }
 
+
+
 void ConsoleUI::displaySampleList(const std::vector<SampleSummary>& samples) const {
     if (samples.empty()) {
         showInfo("Список выборок пуст.");
@@ -476,6 +488,8 @@ void ConsoleUI::displaySampleValues(const std::string& sampleName,
         }
     }
 }
+
+
 
 void ConsoleUI::displayUnivariateStats(const std::string& sampleName,
     int sampleSize,
@@ -603,7 +617,7 @@ void ConsoleUI::displayNormalityTests(
     if (!results.empty()) {
         shownAlpha = results.begin()->second.alpha;
         printBoxLine("Уровень значимости: alpha = " + formatDouble(shownAlpha, 4) +
-            "   (H0 не отвергается при p-value >= alpha)");
+            "   (нормальность при p >= alpha)");
     }
 
     const std::string border =
@@ -632,7 +646,7 @@ void ConsoleUI::displayNormalityTests(
         std::string label = getNormalityLabel(key);
         if (itRes != results.end()) {
             const NormalityTestResult& r = itRes->second;
-            std::string verdict = r.isNormal ? "Нормальное (H0)" : "Не норм. (отв. H0)";
+            std::string verdict = r.isNormal ? "Нормальное" : "Не нормальное";
             std::cout << "| " << padRight(fitText(label, 20), 20)
                 << " | " << padLeft(formatDouble(r.statistic, 4), 10)
                 << " | " << padLeft(std::to_string(r.degreesOfFreedom), 4)
@@ -778,6 +792,8 @@ void ConsoleUI::displayAnova(const std::vector<std::string>& groupNames,
     }
     printSeparator('-', '+');
 }
+
+
 
 bool ConsoleUI::isUtf8Charset() {
     static const bool utf8 = (std::string("А").size() == 2);
@@ -1042,6 +1058,9 @@ bool ConsoleUI::parseDoubleToken(const std::string& token, double& outValue) {
     return true;
 }
 
+
+
+
 std::string ConsoleUI::getUnivariateLabel(const std::string& key) {
     static const std::map<std::string, std::string> labels = {
         { "Min", "Минимум (min)" },
@@ -1086,6 +1105,8 @@ std::string ConsoleUI::getNormalityLabel(const std::string& key) {
     auto it = labels.find(key);
     return (it != labels.end()) ? it->second : key;
 }
+
+
 
 void ConsoleUI::printSeparator(char fill, char corner) {
     std::cout << corner << std::string(kLineWidth - 2, fill) << corner << "\n";

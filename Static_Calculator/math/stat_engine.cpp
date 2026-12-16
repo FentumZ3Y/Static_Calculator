@@ -50,7 +50,7 @@ void StatEngine::registerDefaultStrategies() {
 void StatEngine::registerAlphaDependentTests() {
     registerNormalityTest("JarqueBera", std::make_unique<JarqueBeraTest>(alpha_));
     registerNormalityTest("PearsonChiSquare", std::make_unique<PearsonChiSquareTest>(alpha_));
-    registerMultivariate("OneWayAnova", std::make_unique<Anova>(alpha_));
+    registerMultivariate("OneWayAnova", std::make_unique<OneWayAnova>(alpha_));
 }
 
 
