@@ -35,7 +35,7 @@ AnovaResult OneWayAnova::calculate(const std::vector<std::reference_wrapper<cons
 			sm = *samples[i].get().GetCachedStat("Mean");
 		}
 		else {
-			sm = std::accumulate(selection.begin(), selection.end(), 0.0)/c;
+			sm = std::accumulate(selection.begin(), selection.end(), 0.0) / c;
 			samples[i].get().SetCachedStat("Mean", sm);
 		}
 		means.push_back(sm);

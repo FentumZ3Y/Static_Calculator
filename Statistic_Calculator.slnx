@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="StatCalcTests/StatCalcTests.vcxproj" Id="37864d02-6d8c-4b54-a16f-ab559fb89abb" />
   <Project Path="Static_Calculator/Static_Calculator.vcxproj" Id="745d3dbd-7f96-4e59-8db1-3bf03bdcd6ac" />
 </Solution>
