@@ -29,16 +29,17 @@ AnovaResult OneWayAnova::calculate(const std::vector<std::reference_wrapper<cons
 	for (int i = 0; i < samples.size(); i++) {
 		const std::vector<double>& selection = samples[i].get().GetSelection();
 
+		c = static_cast<int>(selection.size());
+
 		if (samples[i].get().GetCachedStat("Mean").has_value()) {
 			sm = *samples[i].get().GetCachedStat("Mean");
 		}
 		else {
-			sm = std::accumulate(selection.begin(), selection.end(), 0.0);
+			sm = std::accumulate(selection.begin(), selection.end(), 0.0)/c;
 			samples[i].get().SetCachedStat("Mean", sm);
 		}
-		c = static_cast<int>(selection.size());
-		means.push_back(sm / c);
-		grandMean += sm;
+		means.push_back(sm);
+		grandMean += sm * c;
 		count += c;
 	}
 	grandMean /= count;
